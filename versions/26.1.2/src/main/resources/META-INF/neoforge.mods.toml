@@ -24,9 +24,9 @@ ordering = "NONE"
 side = "BOTH"
 
 [[dependencies.${mod_id}]]
-modId = "sodium"
+modId = "voxy"
 type = "required"
-versionRange = "[0.8.12,0.9)"
+versionRange = "[0.2.16-beta],[0.2.18-beta]"
 ordering = "NONE"
 side = "CLIENT"
 

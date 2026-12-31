@@ -34,10 +34,10 @@ prism {
             loaderVersionRange = "[4,)"
 
             dependencies {
-                compileOnly("maven.modrinth:sodium:mc26.1.2-0.8.12-neoforge")
-                runtimeOnly("maven.modrinth:sodium:mc26.1.2-0.8.12-neoforge")
-                compileOnly("maven.modrinth:voxy:0.2.16-beta")
-                implementation("maven.modrinth:voxy:0.2.16-beta")
+                compileOnly("maven.modrinth:sodium:mc26.1.2-0.9.4-neoforge")
+                runtimeOnly("maven.modrinth:sodium:mc26.1.2-0.9.4-neoforge")
+                // Both 26.1.2 and 26.2 are published as 0.2.18-beta. Pin the backport.
+                implementation("maven.modrinth:fxxUqruK:Zt3LPI0b")
                 compileOnly("cpw.mods:modlauncher:11.0.5")
                 compileOnly("cpw.mods:securejarhandler:3.0.8")
                 compileOnly("net.neoforged.fancymodloader:loader:11.0.13")

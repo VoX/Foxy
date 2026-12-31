@@ -256,9 +256,19 @@ public class FoxyFabricModReader implements IModFileReader {
         sb.append("[[dependencies.").append(modId).append("]]\n");
         sb.append("modId = \"neoforge\"\ntype = \"required\"\nversionRange = \"[4,)\"\nordering = \"NONE\"\nside = \"BOTH\"\n");
         for (String dependency : readDependencies(fmj)) {
+            // The two 26.1.2 builds target different Sodium APIs. Express the
+            // pairing on Voxy so FML rejects mixed versions before mixins run.
+            String range = "*";
+            if ("voxy".equals(modId) && "sodium".equals(dependency)) {
+                range = switch (version) {
+                    case "0.2.16-beta" -> "[0.8.12,0.9)";
+                    case "0.2.18-beta" -> "[0.9.1,0.10)";
+                    default -> "*";
+                };
+            }
             sb.append("[[dependencies.").append(modId).append("]]\n");
             sb.append("modId = \"").append(esc(dependency)).append("\"\n");
-            sb.append("type = \"required\"\nversionRange = \"*\"\nordering = \"AFTER\"\nside = \"BOTH\"\n");
+            sb.append("type = \"required\"\nversionRange = \"").append(range).append("\"\nordering = \"AFTER\"\nside = \"BOTH\"\n");
         }
         for (String mixin : readMixins(fmj)) {
             sb.append("[[mixins]]\nconfig = \"").append(esc(mixin)).append("\"\n");

@@ -40,8 +40,8 @@ it uses over to NeoForge equivalents.
   26.1.2 (Chunky 1.5.3 ships a NeoForge build there) and stays dormant on 26.2 until a
   Chunky build for it ships.
 
-Nothing about Voxy is hardcoded. Metadata, mixins, access wideners, and bundled jars are
-all read from whatever Voxy jar is present, so Voxy updates do not require Foxy changes.
+Foxy reads metadata, mixins, access wideners, and bundled jars directly from Voxy.
+The commands also use Voxy's renderer API, so the Voxy build must match.
 
 ## Requirements
 
@@ -49,9 +49,13 @@ all read from whatever Voxy jar is present, so Voxy updates do not require Foxy 
 |---|---|---|---|
 | 26.2 | 26.2.0.28-beta+ | 0.9.1 | 0.2.18-beta |
 | 26.1.2 | 26.1.2.48-beta+ | 0.8.12 | 0.2.16-beta |
+| 26.1.2 | 26.1.2.48-beta+ | 0.9.1 through 0.9.x | [0.2.18-beta for 26.1.2](https://modrinth.com/mod/voxy/version/Zt3LPI0b) |
 
-Use the Foxy jar matching your Minecraft version, and place the matching Voxy jar in
-the mods folder.
+The same Foxy jar for 26.1.2 supports either row. Install one Voxy jar and the
+matching Sodium version. For 0.2.18-beta, use `voxy-0.2.18-beta-26.1.2.jar`
+on Minecraft 26.1.2 because the 26.2 build has the same version number.
+If using Iris 1.11.4 with the backport, stay on Sodium 0.9.2.
+Sodium 0.9.4 requires Iris 1.11.5 or later when Iris is installed.
 
 ## Building
 
